@@ -7,6 +7,8 @@ export interface SubmitCommentResult {
   error?: string;
 }
 
+const SERVICE_UNAVAILABLE_ERROR = "le service d'enregistrement des commentaires est indisponible";
+
 const pad2 = (value: number): string => String(value).padStart(2, "0");
 
 export function formatCommentTimestamp(isoDate: string): string {
@@ -31,7 +33,7 @@ export async function submitComment(
     return {
       ok: false,
       draft,
-      error: "le service d'enregistrement des commentaires est indisponible",
+      error: SERVICE_UNAVAILABLE_ERROR,
     };
   }
 }
