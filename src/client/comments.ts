@@ -7,13 +7,31 @@ export interface SubmitCommentResult {
   error?: string;
 }
 
-export function formatCommentTimestamp(_isoDate: string): string {
-  throw new Error("Not implemented");
+const pad2 = (value: number): string => String(value).padStart(2, "0");
+
+export function formatCommentTimestamp(isoDate: string): string {
+  const date = new Date(isoDate);
+  const day = pad2(date.getDate());
+  const month = pad2(date.getMonth() + 1);
+  const year = date.getFullYear();
+  const hours = pad2(date.getHours());
+  const minutes = pad2(date.getMinutes());
+  const seconds = pad2(date.getSeconds());
+  return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 }
 
 export async function submitComment(
-  _draft: string,
-  _publish: (content: string) => Promise<Comment>,
+  draft: string,
+  publish: (content: string) => Promise<Comment>,
 ): Promise<SubmitCommentResult> {
-  throw new Error("Not implemented");
+  try {
+    const comment = await publish(draft);
+    return { ok: true, comment, draft: "" };
+  } catch {
+    return {
+      ok: false,
+      draft,
+      error: "le service d'enregistrement des commentaires est indisponible",
+    };
+  }
 }
